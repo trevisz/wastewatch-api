@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "collectionPointId": { "type": "integer" },
+      "name": { "type": "string" },
+      "location": { "type": ["string", "null"] },
+      "currentLevelKg": { "type": "number" },
+      "capacityKg": { "type": "number" },
+      "thresholdPercent": { "type": "integer" },
+      "fillPercent": { "type": "number" }
+    },
+    "required": ["collectionPointId", "name", "currentLevelKg", "capacityKg", "thresholdPercent", "fillPercent"]
+  }
+}

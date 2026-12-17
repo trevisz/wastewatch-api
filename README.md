@@ -107,6 +107,25 @@ docker compose up --build
 http://localhost:8080/api/collection-points
 ```
 
+### **Testes de aceitação**
+
+Os cenários em `src/test/resources/features` usam Cucumber e RestAssured contra a API em execução: listagem de alertas autenticada, acesso negado sem credenciais (401) e validação do contrato JSON de `/api/alerts`.
+
+Com a API rodando (`docker compose up --build`), informe a mesma senha de `WASTE_ADMIN_PASSWORD` usada no `.env`:
+
+**Windows PowerShell:**
+```powershell
+$env:WASTE_ADMIN_PASSWORD = "<senha-do-admin>"
+mvn verify -Pacceptance
+```
+
+**Linux/macOS:**
+```bash
+WASTE_ADMIN_PASSWORD="<senha-do-admin>" mvn verify -Pacceptance
+```
+
+Para testar outro endereço, defina `WASTEWATCH_BASE_URL` (padrão `http://localhost:8080`). Sem o profile `acceptance`, o build não executa esses testes.
+
 ---
 
 ## 🧠 Tecnologias Utilizadas
@@ -118,6 +137,7 @@ http://localhost:8080/api/collection-points
 - **Flyway Migration**
 - **Oracle XE 21**
 - **Docker / Docker Compose**
+- **Cucumber, RestAssured e JSON Schema Validator** (testes de aceitação)
 
 ---
 
